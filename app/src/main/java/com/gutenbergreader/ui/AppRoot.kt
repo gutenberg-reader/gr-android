@@ -18,6 +18,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.LocalLibrary
 import androidx.compose.material.icons.filled.TravelExplore
 import androidx.compose.material3.Icon
@@ -43,6 +44,7 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.gutenbergreader.appContainer
+import com.gutenbergreader.ui.credits.CreditsScreen
 import com.gutenbergreader.ui.details.BookDetailsScreen
 import com.gutenbergreader.ui.library.LibraryScreen
 import com.gutenbergreader.ui.library.importErrorMessage
@@ -55,6 +57,7 @@ import kotlinx.coroutines.launch
 object Routes {
     const val LIBRARY = "library"
     const val GUTENBERG = "gutenberg"
+    const val CREDITS = "credits"
     const val READER = "reader/{bookId}"
     const val DETAILS = "details/{bookId}"
 
@@ -67,6 +70,7 @@ private data class Tab(val route: String, val label: String, val icon: ImageVect
 private val tabs = listOf(
     Tab(Routes.LIBRARY, "Library", Icons.Filled.LocalLibrary),
     Tab(Routes.GUTENBERG, "Gutenberg", Icons.Filled.TravelExplore),
+    Tab(Routes.CREDITS, "Credits", Icons.Filled.Info),
 )
 
 /**
@@ -98,7 +102,7 @@ fun AppRoot(incomingUri: Uri?, onIncomingUriHandled: () -> Unit) {
         }
     }
 
-    val showTabs = currentRoute == Routes.LIBRARY || currentRoute == Routes.GUTENBERG
+    val showTabs = tabs.any { it.route == currentRoute }
 
     // Phones (compact width) get a bottom navigation bar; tablets, foldables and landscape
     // phones (600dp and wider) get a navigation rail at the side instead, as Material advises.
@@ -187,6 +191,7 @@ private fun AppScaffold(
                     onOpenBook = { navController.navigate(Routes.reader(it)) { launchSingleTop = true } },
                 )
             }
+            composable(Routes.CREDITS) { CreditsScreen() }
             composable(
                 Routes.READER,
                 arguments = listOf(navArgument("bookId") { type = NavType.StringType }),

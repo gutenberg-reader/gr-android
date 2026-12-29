@@ -111,8 +111,13 @@ cmd_test() {
   step "Device tests on $ANDROID_SERIAL"
   "${GRADLE[@]}" assembleDebug assembleDebugAndroidTest
   # Installed on this one device only: connectedAndroidTest would use every connected device.
-  "$ADB" -s "$ANDROID_SERIAL" install -r -t app/build/outputs/apk/debug/app-debug.apk >/dev/null
-  "$ADB" -s "$ANDROID_SERIAL" install -r -t app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk >/dev/null
+  local apk result
+  for apk in app/build/outputs/apk/debug/app-debug.apk app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk; do
+    result="$("$ADB" -s "$ANDROID_SERIAL" install -r -t "$apk" 2>&1)" || {
+      echo "$result" | tail -1
+      die "couldn't install $(basename "$apk") on $ANDROID_SERIAL. A release build (other key or higher version) may be installed there; if it holds nothing you need: adb -s $ANDROID_SERIAL uninstall com.gutenbergreader"
+    }
+  done
   local out
   out="$("$ADB" -s "$ANDROID_SERIAL" shell am instrument -w com.gutenbergreader.test/androidx.test.runner.AndroidJUnitRunner 2>&1)"
   echo "$out" | grep -E '^(OK|FAILURES|Tests run|Time)|^[0-9]+\) |Error' || true

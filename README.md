@@ -45,6 +45,7 @@ Project Gutenberg. They live in [`docs/screenshots/`](docs/screenshots).*
 - [Troubleshooting](#troubleshooting)
 - [How it works](#how-it-works)
 - [Notes](#notes)
+- [License](#license)
 
 ## Features
 
@@ -89,6 +90,10 @@ Project Gutenberg. They live in [`docs/screenshots/`](docs/screenshots).*
     stay a comfortable length (about 65 characters) while spanning the window. The text size
     setting changes the font, not the width of the column.
   - reading position saved per book, and kept when you change layout or text size or rotate the screen
+- **Credits** tab: the motto *"An Ebook Reader made by Readers for Readers."*, the author, the
+  website (a placeholder until it exists: set `AppInfo.WEBSITE_URL` in
+  `ui/credits/CreditsScreen.kt`), the GPLv3 licence with a link to it, the warranty
+  disclaimer, and thanks to Project Gutenberg and the open-source libraries.
 - **Privacy**: book content is served to the WebView from the zip under a virtual origin, and every
   other network request from a book is blocked.
 
@@ -260,7 +265,7 @@ done
 GUTENBERG_PAGES_DIR=/tmp/pg-pages ./gradlew testDebugUnitTest --rerun
 ```
 
-### Device tests (the reader engine in a real WebView)
+### Device tests (the reader engine in a real WebView, the Credits tab)
 
 `app/src/androidTest/…/reader/ReaderLayoutTest.kt` runs the real stylesheet, `reader.js`,
 resource server and `EpubWebView` in a WebView at phone (412×915 dp), tablet-portrait
@@ -272,6 +277,8 @@ chapter from the DOM:
 | `everyLineIsShownOnceAndInsideTheMargins` | turning through chapters of six lengths in *1 page* and *2 pages*: every line appears on exactly one page, fully inside the margins; no spread that can't be reached or that repeats half of the previous one; no empty page at the end; two-page chapters ending on a left-hand and on a right-hand page |
 | `largeTextIsShownOnceAndInsideTheMargins` | the same at 160% text, plus Scroll |
 | `onTabletsTheTextSpansTheWindow` | on a tablet the text spans the window (Scroll and 1 page, at 100% and 70% text), not a narrow column in the middle |
+| `CreditsScreenTest` (4 tests) | the Credits screen: motto, author, version, website placeholder, the GPLv3 text and that its link opens gnu.org, the warranty disclaimer |
+| `CreditsTabTest` | in the running app, the Credits tab next to Library and Gutenberg opens the credits |
 
 They need a running emulator or device (any size; the WebView is sized by the test). Run
 them on **one** device. `./gradlew connectedDebugAndroidTest` would install on every connected
@@ -620,3 +627,14 @@ app/src/test/                          JVM unit tests (see section 3)
 - Dependencies are pinned in `gradle/libs.versions.toml` to versions that build with AGP 8.13
   and compileSdk 36. Lint's "newer version available" warnings point to releases that may need
   AGP 9 or compileSdk 37.
+
+## License
+
+Gutenberg Reader is created by Oscar Fernandez. It is Free and Open Source Software: you can
+redistribute it and/or modify it under the terms of the GNU General Public License, version 3
+(GPLv3), as published by the Free Software Foundation. The full text is in [`LICENSE`](LICENSE)
+and at <https://www.gnu.org/licenses/gpl-3.0.html>.
+
+This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY,
+expressed or implied, including the implied warranties of MERCHANTABILITY and FITNESS FOR A
+PARTICULAR PURPOSE. See the GNU General Public License for more details.

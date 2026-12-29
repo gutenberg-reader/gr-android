@@ -39,6 +39,8 @@ android {
 
     buildFeatures {
         compose = true
+        // BuildConfig.VERSION_NAME for the Credits tab
+        buildConfig = true
     }
 
     testOptions {

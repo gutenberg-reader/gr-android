@@ -124,7 +124,7 @@ fun EpubWebView(
     settings: ReaderSettings,
     layout: ReaderLayout,
     controller: ReaderWebController,
-    scale: Float = 1f,
+    scale: Float,
     onTap: (Float) -> Unit,
     onScroll: (ReadingSpot) -> Unit,
     onSwipe: (Int) -> Unit,
