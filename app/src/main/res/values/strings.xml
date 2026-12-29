@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Gutenberg Reader</string>
+    <string name="splash_made_by">Gutenberg Reader is made by Readers for Readers.</string>
+    <string name="splash_free">Always Free and Open Source.</string>
+    <string name="splash_skip_hint">Tap to continue</string>
+</resources>

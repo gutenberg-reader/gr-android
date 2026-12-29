@@ -1,0 +1,67 @@
+# Gutenberg Reader (Android): what never goes into git.
+# Kept on purpose: gradle/wrapper/gradle-wrapper.jar, the shared run configurations in .run/,
+# app/lint.xml and app/proguard-rules.pro.
+
+# --- Secrets: signing keys, passwords, credentials -------------------------------------------
+# A leaked upload key or password lets anyone sign builds as you. Keep them outside the
+# project, backed up (see README, "Release builds").
+*.jks
+*.keystore
+keystore.properties
+signing.properties
+*.p12
+*.pfx
+*.pem
+*.key
+# Google Play / Google Cloud service-account keys (for upload automation)
+*service-account*.json
+play-store-credentials*.json
+.env
+.env.*
+!.env.example
+
+# --- Build outputs ---------------------------------------------------------------------------
+build/
+.gradle/
+.kotlin/
+.externalNativeBuild/
+.cxx/
+# scripts/release.sh: signed App Bundle, APK and checksums
+/dist/
+# Android Studio "Generate Signed App Bundle or APK" default output folders
+/app/release/
+/app/debug/
+*.apk
+*.aab
+*.ap_
+*.dex
+*.idsig
+*.hprof
+/captures/
+
+# --- This machine: SDK path, IDE state -------------------------------------------------------
+# sdk.dir of this computer; each checkout writes its own
+local.properties
+# Android Studio: per-user state, caches and device choices (emulator names)
+/.idea/
+*.iml
+.navigation/
+
+# --- Temporary and OS files ------------------------------------------------------------------
+.DS_Store
+.AppleDouble
+._*
+Thumbs.db
+Desktop.ini
+*~
+*.swp
+*.swo
+*.tmp
+*.bak
+*.orig
+*.rej
+*.log
+
+# --- Never ignore -----------------------------------------------------------------------------
+# The Gradle wrapper is needed to build (and a global "*.jar" rule mustn't drop it).
+!gradle/wrapper/gradle-wrapper.jar
