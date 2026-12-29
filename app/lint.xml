@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<lint>
+    <!-- The adaptive icon must stay in mipmap-anydpi-v26: with AGP 8.13, minified release
+         builds drop it from the unqualified mipmap-anydpi folder and fail to link. -->
+    <issue id="ObsoleteSdkInt">
+        <ignore path="src/main/res/mipmap-anydpi-v26" />
+    </issue>
+</lint>
